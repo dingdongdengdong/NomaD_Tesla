@@ -430,15 +430,21 @@ eval:
 
 ### Post-Training Evaluation
 
-```bash
-# Evaluate trained model
-python evaluate.py \
-  --model_path logs/my_run/latest.pth \
-  --config_path config/my_config.yaml \
-  --test_data /path/to/test_data
+The training script includes built-in evaluation functionality. Evaluation happens automatically during training, but you can also evaluate separately:
 
-# Generate evaluation report
-python analysis/eval_analysis.py --eval_dir logs/my_run/eval/
+```bash
+# Evaluation is built into the training process
+python train.py -c config/my_config.yaml --eval_only
+
+# Or use the evaluation functions directly in Python:
+python -c "
+from vint_train.training.train_utils import evaluate
+# Load your model and dataloader, then call evaluate()
+"
+
+# View evaluation results from training logs
+ls logs/my_run/eval/
+cat logs/my_run/train.log | grep -i "eval"
 ```
 
 ### Metrics
@@ -540,7 +546,17 @@ dropout: 0.1
 nvidia-smi
 
 # Verify data integrity
-python scripts/verify_data.py --data_dir /path/to/data
+# Verify data integrity manually:
+python -c "
+import os, pickle
+data_dir = '/path/to/data'
+for traj in os.listdir(data_dir):
+    pkl_path = os.path.join(data_dir, traj, 'traj_data.pkl')
+    if os.path.exists(pkl_path):
+        with open(pkl_path, 'rb') as f:
+            data = pickle.load(f)
+            print(f'{traj}: {len(data[\"position\"])} waypoints')
+"
 
 # Check CUDA compatibility
 python -c "import torch; print(torch.cuda.is_available())"

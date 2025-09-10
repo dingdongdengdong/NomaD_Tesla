@@ -32,7 +32,7 @@ This repository contains a **ROS2 implementation** of General Navigation Models 
 ### 🚀 Getting Started
 - **[Quick Start with Docker](docs/QUICK_START.md)** - Get running in minutes with pre-built containers
 - **[Installation Guide](docs/INSTALLATION.md)** - Complete setup for ROS2 development environment
-- **[Testing Procedures](docs/TESTING.md)** - Verify your installation and hardware setup
+- **[Testing Procedures](docs/TESTING.md)** - Verify your installation and hardware setur
 
 ### 🤖 Robot Deployment
 - **[Deployment Guide](docs/DEPLOYMENT.md)** - Deploy models on real robots
@@ -59,7 +59,7 @@ This repository contains a **ROS2 implementation** of General Navigation Models 
 ## 🏃 Quick Start Options
 
 ### Option 1: Docker (Recommended for First-Time Users)
-```bash
+    ```bash
 # Clone and run with Docker
 git clone https://github.com/RobotecAI/visualnav-transformer-ros2
 cd visualnav-transformer-ros2

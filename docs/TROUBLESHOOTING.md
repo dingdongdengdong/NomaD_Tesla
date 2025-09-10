@@ -321,14 +321,30 @@ python scripts/calibrate_odrive.py
 
 **Diagnosis:**
 ```bash
-# Check model inference
-python scripts/benchmark_model.py
+# Check model inference manually
+cd src/visualnav_transformer/deployment/src
+python -c "
+import time
+import torch
+print('Testing inference speed...')
+# Manual timing test - implement specific model timing
+print('Add your model loading and timing code here')
+"
 
 # Monitor navigation metrics
 ros2 topic echo /navigation/metrics
 
-# Analyze trajectory
-python scripts/analyze_trajectory.py --log navigation.log
+# Analyze trajectory manually  
+python -c "
+import numpy as np
+import matplotlib.pyplot as plt
+# Add trajectory analysis code
+print('Manual trajectory analysis - implement as needed')
+"
+
+# Check ROS2 bag recordings
+ros2 bag info trajectory.db3
+ros2 bag play trajectory.db3
 ```
 
 **Solutions:**
@@ -395,8 +411,25 @@ export CUDA_VISIBLE_DEVICES=""  # Force CPU mode
 
 **Solutions:**
 ```bash
-# Verify goal indexing
-python scripts/visualize_map.py --map my_map
+# Verify goal indexing and visualize map
+python -c "
+import os
+import cv2
+import matplotlib.pyplot as plt
+
+map_dir = 'src/visualnav_transformer/deployment/topomaps/images/my_map'
+if os.path.exists(map_dir):
+    images = sorted(os.listdir(map_dir))
+    print(f'Map has {len(images)} waypoints')
+    # Display first few images
+    for i, img_name in enumerate(images[:5]):
+        img_path = os.path.join(map_dir, img_name)
+        img = cv2.imread(img_path)
+        if img is not None:
+            print(f'Waypoint {i}: {img_name} - Shape: {img.shape}')
+else:
+    print('Map directory not found')
+"
 
 # Check goal waypoint
 ros2 topic pub /goal_waypoint std_msgs/msg/Int32 "data: 10"

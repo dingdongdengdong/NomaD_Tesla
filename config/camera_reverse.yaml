@@ -1,8 +1,49 @@
-# camera parameters for src/gnm_locobot.launch
-video_device: "/dev/video2" # change this to your video device path
-image_width: 160
-image_height: 120
-pixel_format: yuyv
-camera_frame_id: "usb_cam"
-io_method: "mmap"
-framerate: 9
+# ==============================================================================
+# LEGACY/OPTIONAL CONFIGURATION - Currently UNUSED in ROS2 Implementation
+# ==============================================================================
+# 
+# This file was intended for dual-camera setups with front/rear cameras.
+# Currently, only the front camera (camera_front.yaml) is used in the system.
+#
+# STATUS: Not loaded by any launch files or nodes in the current ROS2 codebase.
+#
+# TO USE THIS CONFIGURATION:
+# 1. Create/modify a launch file to include this camera configuration
+# 2. Add a second USB camera node in your ROS2 launch file:
+#    
+#    Example launch file addition:
+#    ```xml
+#    <!-- Reverse camera -->
+#    <node name="usb_cam_reverse" pkg="usb_cam" exec="usb_cam_node_exe">
+#        <param name="video_device" value="/dev/video2" />
+#        <param name="image_width" value="160" />
+#        <param name="image_height" value="120" />
+#        <param name="pixel_format" value="yuyv" />
+#        <param name="camera_frame_id" value="usb_cam_reverse" />
+#        <param name="io_method" value="mmap" />
+#        <param name="framerate" value="9.0" />
+#    </node>
+#    ```
+#
+# 3. Update navigation code to subscribe to "/usb_cam_reverse/image_raw"
+# 4. Implement dual-camera fusion in the navigation algorithms
+#
+# HARDWARE REQUIREMENTS:
+# - Second USB camera connected to /dev/video2 (or modify video_device below)
+# - Sufficient USB bandwidth for dual camera streams
+# - Additional processing power for dual-stream inference
+#
+# ==============================================================================
+
+# Camera hardware parameters
+video_device: "/dev/video2"    # Second camera device (change as needed)
+image_width: 160               # Lower resolution for reverse camera
+image_height: 120              # to reduce bandwidth usage
+pixel_format: yuyv             # Standard USB camera format
+camera_frame_id: "usb_cam_reverse"  # Unique frame ID for reverse camera
+io_method: "mmap"              # Memory mapping for efficient I/O
+framerate: 9                   # Lower framerate to reduce processing load
+
+# NOTE: The reverse camera is configured with lower resolution and framerate
+# compared to the front camera to optimize system performance when both
+# cameras are active simultaneously.

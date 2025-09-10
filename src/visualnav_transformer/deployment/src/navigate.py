@@ -30,8 +30,8 @@ from visualnav_transformer.train.vint_train.training.train_utils import get_acti
 
 # CONSTANTS
 MODEL_WEIGHTS_PATH = "model_weights"
-ROBOT_CONFIG_PATH = "config/robot.yaml"
-MODEL_CONFIG_PATH = "config/models.yaml"
+ROBOT_CONFIG_PATH = "../config/robot.yaml"
+MODEL_CONFIG_PATH = "../config/models.yaml"
 TOPOMAP_IMAGES_DIR = "topomaps/images"
 with open(ROBOT_CONFIG_PATH, "r") as f:
     robot_config = yaml.safe_load(f)
@@ -241,7 +241,7 @@ if __name__ == "__main__":
         "-m",
         default="nomad",
         type=str,
-        help="model name (only nomad is supported) (hint: check config/models.yaml) (default: nomad)",
+        help="model name (only nomad is supported) (hint: check ../config/models.yaml) (default: nomad)",
     )
     parser.add_argument(
         "--waypoint",

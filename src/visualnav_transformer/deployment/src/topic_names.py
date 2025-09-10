@@ -2,14 +2,14 @@
 
 # image obs topics
 FRONT_IMAGE_TOPIC = "/usb_cam_front/image_raw"
-REVERSE_IMAGE_TOPIC = "/usb_cam_reverse/image_raw"
+REVERSE_IMAGE_TOPIC = "/usb_cam_reverse/image_raw"  # LEGACY - Currently unused
 IMAGE_TOPIC = "/camera/camera/color/image_raw"
 
 # exploration topics
 SUBGOALS_TOPIC = "/subgoals"
 GRAPH_NAME_TOPIC = "/graph_name"
 WAYPOINT_TOPIC = "/waypoint"
-REVERSE_MODE_TOPIC = "/reverse_mode"
+REVERSE_MODE_TOPIC = "/reverse_mode"  # LEGACY - Related to unused reverse camera
 SAMPLED_OUTPUTS_TOPIC = "/sampled_outputs"
 REACHED_GOAL_TOPIC = "/topoplan/reached_goal"
 SAMPLED_WAYPOINTS_GRAPH_TOPIC = "/sampled_waypoints_graph"

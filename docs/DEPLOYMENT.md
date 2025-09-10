@@ -106,6 +106,8 @@ collision_threshold: 0.1 # minimum obstacle distance (m)
 
 ### Camera Configuration
 
+#### Primary Camera Setup
+
 Edit `config/camera_front.yaml`:
 
 ```yaml
@@ -128,6 +130,19 @@ distortion_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]
 do_rectification: true
 crop_params: [50, 50, 540, 380]  # x, y, width, height
 ```
+
+#### Dual-Camera Setup (Optional/Advanced)
+
+**Note**: The reverse camera configuration (`config/camera_reverse.yaml`) is currently **not used** in the ROS2 implementation. It's provided for future dual-camera support.
+
+If you want to implement dual-camera navigation:
+
+1. **Hardware**: Connect second camera to `/dev/video2`
+2. **Launch Configuration**: Create custom launch file with both cameras
+3. **Code Modification**: Update navigation nodes to handle dual streams
+4. **Performance**: Ensure sufficient USB bandwidth and processing power
+
+For details, see comments in `config/camera_reverse.yaml`.
 
 ### Joystick Configuration
 
@@ -323,18 +338,29 @@ python explore.py --model nomad --mode directed --target-regions "kitchen,bedroo
 
 ### Real-time Monitoring
 
-#### System Status Dashboard
+#### Visualization and Monitoring
 
 ```bash
-# Launch monitoring dashboard
-python scripts/monitor_dashboard.py
+# Launch real-time visualization of model predictions
+python scripts/visualize.py
 ```
 
-Displays:
-- Robot position and velocity
-- Camera feed with model predictions
-- System health metrics
-- Navigation progress
+This displays:
+- Camera feed with model waypoint predictions
+- Real-time trajectory visualization
+- Model inference outputs
+
+For comprehensive monitoring, use ROS2 tools:
+```bash
+# Monitor system topics
+ros2 topic list
+ros2 topic hz /camera/image_raw /cmd_vel /waypoint
+
+# Visual monitoring with rqt
+rqt_graph  # Node graph
+rqt_image_view  # Camera feed
+rqt_plot  # Real-time plotting
+```
 
 #### Command Line Monitoring
 
@@ -483,7 +509,8 @@ nvidia-smi -l 1
 export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:512
 
 # Use TensorRT optimization (if available)
-python scripts/optimize_model.py --backend tensorrt
+# Note: Model optimization scripts not yet implemented
+# For now, use standard PyTorch models
 ```
 
 ### Network Optimization
@@ -516,7 +543,13 @@ ros2 node list | grep robot
 **Poor navigation performance:**
 ```bash
 # Check model inference speed
-python scripts/benchmark_model.py
+# Benchmark model inference manually:
+python -c "
+import time
+import torch
+# Add your model loading and timing code here
+print('Manual benchmark - implement as needed')
+"
 
 # Verify camera quality  
 ros2 run rqt_image_view rqt_image_view
@@ -531,7 +564,8 @@ htop
 ros2 topic hz /camera/image_raw /odom
 
 # Verify calibration
-python scripts/verify_calibration.py
+# Verify camera calibration manually:
+ros2 run image_proc image_proc --ros-args --remap image_raw:=/camera/image_raw
 
 # Check for timing issues
 ros2 topic delay /camera/image_raw
